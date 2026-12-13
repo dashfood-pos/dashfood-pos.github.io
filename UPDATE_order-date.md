@@ -8,7 +8,15 @@ Backup kode sebelum perubahan: `../backups/dashfood-before-order-date-20261213.t
 
 ## Penerapan
 
-Perubahan belum diterapkan ke layanan live.
+Versi 1.7.1 sudah diterapkan ke layanan live pada 13 Desember 2026. Backend aktif memakai Apps Script versi 15 (sebelumnya 14); URL deployment tetap sama. Web admin dan kasir sudah terverifikasi memuat versi 1.7.1 dan form tanggal order. APK memakai versionName 1.7.1 dan versionCode 3, dengan tanda tangan yang cocok dengan aplikasi sebelumnya.
+
+APK: https://github.com/dashfood-pos/dashfood-pos.github.io/releases/download/apk-1.7.1/DashFood-1.7.1.apk
+
+SHA-256 APK: `7e3870b41b711beefa2d30c50750f64563442ac5e23fc2e741d7346de6c1bb23`
+
+Backup kode backend live sebelum penerapan: `../backups/live-before-1.7.1/`.
+
+Langkah berikut disimpan sebagai panduan penerapan ulang:
 
 1. Di proyek Apps Script aktif, ganti `App.html` dan `Orders.gs` dengan isi dari `src/` atau `../dashfood-update-order-date-apps-script/`, lalu buat versi deployment baru pada deployment yang sama.
 2. Untuk PWA/GitHub Pages, terbitkan perubahan `src/App.html` melalui workflow repo yang sudah ada. Variabel `DF_API_URL` harus tetap menunjuk ke deployment Apps Script aktif. Konfigurasi lokal `web/pwa.config.json` tidak menyimpan URL tersebut.
