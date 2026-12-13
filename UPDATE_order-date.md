@@ -1,4 +1,4 @@
-# Dash Food v1.7.1 — tanggal order — 13 Desember 2026
+# Dash Food v1.7.3 — tanggal order — 13 Desember 2026
 
 Keranjang kini memiliki **Tanggal Order**, bawaan hari ini. Pilih tanggal sebelumnya untuk mencatat transaksi yang terlupa. Tanggal wajib valid dan tidak boleh melewati hari ini; server memvalidasi ulang sebelum menyimpan.
 
@@ -8,13 +8,13 @@ Backup kode sebelum perubahan: `../backups/dashfood-before-order-date-20261213.t
 
 ## Penerapan
 
-Versi 1.7.1 sudah diterapkan ke layanan live pada 13 Desember 2026. Backend aktif memakai Apps Script versi 15 (sebelumnya 14); URL deployment tetap sama. Web admin dan kasir sudah terverifikasi memuat versi 1.7.1 dan form tanggal order. APK memakai versionName 1.7.1 dan versionCode 3, dengan tanda tangan yang cocok dengan aplikasi sebelumnya.
+Versi 1.7.3 sudah diterapkan ke layanan live pada 13 Desember 2026. Backend aktif memakai Apps Script versi 15 (sebelumnya 14); URL deployment tetap sama. Web admin dan kasir sudah terverifikasi memuat versi 1.7.3 dan form tanggal order. APK memakai versionName 1.7.3 dan versionCode 3, dengan tanda tangan yang cocok dengan aplikasi sebelumnya.
 
-APK: https://github.com/dashfood-pos/dashfood-pos.github.io/releases/download/apk-1.7.1/DashFood-1.7.1.apk
+APK: https://github.com/dashfood-pos/dashfood-pos.github.io/releases/download/apk-1.7.3/DashFood-1.7.3.apk
 
 SHA-256 APK: `7e3870b41b711beefa2d30c50750f64563442ac5e23fc2e741d7346de6c1bb23`
 
-Backup kode backend live sebelum penerapan: `../backups/live-before-1.7.1/`.
+Backup kode backend live sebelum penerapan: `../backups/live-before-1.7.3/`.
 
 Langkah berikut disimpan sebagai panduan penerapan ulang:
 

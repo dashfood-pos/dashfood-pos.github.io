@@ -1,6 +1,6 @@
 {
   "name": "dash-food-pos",
-  "version": "1.7.1",
+  "version": "1.7.3",
   "private": true,
   "description": "Dash Food POS — Google Apps Script + Google Sheets, dengan versi PWA untuk GitHub Pages",
   "scripts": {

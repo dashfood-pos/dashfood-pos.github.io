@@ -1878,7 +1878,7 @@
         row('setBackup', 'database', 'green', 'Backup Data', S.settings.last_backup_at ? 'Terakhir ' + fmtDate(S.settings.last_backup_at.substring(0, 10)) : 'Belum pernah', admin, 'Admin') +
         menuRow('setPassword', 'lock', 'red', 'Ganti Password', 'Akun Anda') +
         menuRow('setDevice', 'phone', 'blue', 'Info Tampilan', 'Ukuran layar & viewport perangkat ini') + '</div></div>' +
-        '<p class="xs faint" style="text-align:center">Dash Food POS v1.7.1' + (window.DF_BUILD ? ' · web ' + esc(window.DF_BUILD) : '') + '</p></main>', { nav: true });
+        '<p class="xs faint" style="text-align:center">Dash Food POS v1.7.3' + (window.DF_BUILD ? ' · web ' + esc(window.DF_BUILD) : '') + '</p></main>', { nav: true });
     }
   };
   function menuRow(to, ic, color, title, sub) {
@@ -2060,7 +2060,7 @@
           menuRow('setPassword', 'lock', 'orange', 'Ganti Password', '') +
           (hasRole('MANAGER') ? '<a class="list-item menu-row" href="' + esc(appUrl('')) + '"><div class="tile blue">' + icon('grid') + '</div><div class="grow"><div class="title">Buka menu lengkap</div><div class="meta">Laporan, produk, pengaturan</div></div>' + icon('chev-right', 'icon-sm chev') + '</a>' : '') +
           '</div></div>' + themeSection() +
-          '<p class="xs faint" style="text-align:center">Mode Kasir · Dash Food POS v1.7.1</p></main>', { nav: true });
+          '<p class="xs faint" style="text-align:center">Mode Kasir · Dash Food POS v1.7.3</p></main>', { nav: true });
       }
       return screenWrap('more', hdrLight('Lainnya', { noBack: true }) + '<main class="content">' +
         '<div class="card profile"><div class="avatar">' + esc(initials(S.user.display_name)) + '</div><div class="grow"><div class="semibold">' + esc(S.user.display_name) + '</div><div class="small muted">@' + esc(S.user.username) + ' · ' + esc(S.labels.ROLES[S.user.role]) + '</div></div>' +
@@ -3188,7 +3188,7 @@
     rs.push({ cells: [['Periode', XF.muted], [doc.period, XF.textB]] });
     rs.push({ cells: [['Dibandingkan dengan', XF.muted], [doc.compare, XF.text]] });
     if (doc.channel) rs.push({ cells: [['Channel', XF.muted], [doc.channel, XF.text]] });
-    rs.push({ cells: [['Dibuat', XF.muted], [nowStamp() + ' · Dash Food POS v1.7.1', XF.text]] });
+    rs.push({ cells: [['Dibuat', XF.muted], [nowStamp() + ' · Dash Food POS v1.7.3', XF.text]] });
     rs.push({ cells: [] });
     rs.push({ cells: [['Angka utama', XF.head], ['Nilai', XF.head], ['Perubahan vs ' + prevName(doc.range).toLowerCase(), XF.head]] });
     doc.kpis.forEach(function (k) { rs.push({ cells: [[k[0], XF.text], [k[1], cellStyle(k[2])], [k[3] === undefined ? '' : (k[3] === null ? '-' : k[3]), k[3] === null || k[3] === undefined ? XF.text : XF.pct]] }); });
@@ -3464,7 +3464,7 @@
       p.ensure(nl.length * 12 + 10); p.y += 6;
       nl.forEach(function (l) { p.text(M, p.y + 10, l, { size: 8.5, color: PC.muted }); p.y += 12; });
     }
-    return p.output(doc.store + ' · ' + doc.title + ' · dibuat ' + nowStamp() + ' · Dash Food POS v1.7.1');
+    return p.output(doc.store + ' · ' + doc.title + ' · dibuat ' + nowStamp() + ' · Dash Food POS v1.7.3');
   }
   ACTIONS.repExport = function (el) {
     var kind = el.dataset.kind, fmt = el.dataset.fmt, label = el.innerHTML;
