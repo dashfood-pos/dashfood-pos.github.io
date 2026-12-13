@@ -141,7 +141,9 @@ function createOrder(payload, user) {
     if (discount < 0 || Math.floor(discount) !== discount) fail('VALIDATION', 'Diskon harus bilangan bulat ≥ 0.');
     if (discount > priced.subtotal) fail('VALIDATION', 'Diskon tidak boleh melebihi subtotal.');
 
-    var now = nowIso(), date = todayStr();
+    var now = nowIso(), date = payload.order_date === undefined ? todayStr() : payload.order_date;
+    if (typeof date !== 'string' || !isValidDateStr(date)) fail('VALIDATION', 'Tanggal order tidak valid.');
+    if (date > todayStr()) fail('VALIDATION', 'Tanggal order tidak boleh melewati hari ini.');
     var order = {
       order_id: newId('ORD'), order_number: nextOrderNumber_(date),
       external_order_id: optString(payload.external_order_id, 60), order_date: date, order_time: nowTimeStr(),
@@ -165,7 +167,7 @@ function createOrder(payload, user) {
     Db.insertMany('ORDER_ITEMS', itemRows);
     Db.insertMany('ORDER_ITEM_VARIANTS', varRows);
     Db.insert('ORDERS', order);
-    logOrderEvent_(order.order_id, 'CREATED', 'Total ' + formatRupiah(order.total) + ' · ' + itemsSummary_(priced.lines.map(function (l) {
+    logOrderEvent_(order.order_id, 'CREATED', 'Tanggal order ' + date + ' · Total ' + formatRupiah(order.total) + ' · ' + itemsSummary_(priced.lines.map(function (l) {
       return { product_name: l.product_name, quantity: l.quantity, variant_label: variantLabel_(l.variants) };
     })), user);
     var detail = orderDetail({ order_id: order.order_id });

@@ -20,7 +20,7 @@ let browser, srv;
 test.before(async () => {
   build({ apiUrl: 'http://127.0.0.1:4184/macros/s/TEST/exec', unsafeApiUrl: true, outDir: OUT });
   srv = await start({ dir: OUT, latency: 20, webPort: 4183, apiPort: 4184 });
-  browser = await chromium.launch();
+  browser = await chromium.launch({ channel: process.env.DF_TEST_BROWSER_CHANNEL || undefined });
 });
 test.after(async () => { if (browser) await browser.close(); if (srv) await srv.close(); });
 
@@ -170,5 +170,40 @@ test('Bluetooth langsung: pilih printer BLE, cetak uji 80 mm terkirim per potong
   assert.ok(lines.some((l) => l.length > 32 && l.length <= 48), 'lebar 80 mm dipakai (48 karakter)');
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('df_printer'))), { method: 'ble', paper: 80, auto: false, bleName: 'RPP02N', bleId: 'dev-1' });
   assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('Order susulan: pilih tanggal, pulihkan setelah reload, bayar, lalu tanggal kembali ke hari ini', async () => {
+  const page = await open();
+  await login(page, 'kasir', 'kasir123', 'kasir');
+  await page.click('[data-act="quickAdd"][aria-label="Tambah Sago"]');
+  await page.click('[data-act="openCart"] >> nth=0');
+  const today = await page.getAttribute('#order-date', 'max');
+  const yesterday = await page.evaluate((d) => { const dt = new Date(d + 'T00:00:00Z'); dt.setUTCDate(dt.getUTCDate() - 1); return dt.toISOString().slice(0, 10); }, today);
+  assert.equal(await page.inputValue('#order-date'), today);
+  await page.fill('#order-date', '');
+  assert.equal(await page.isDisabled('[data-act="checkout"]'), true);
+  await page.fill('#order-date', '2999-01-01');
+  assert.equal(await page.isDisabled('[data-act="checkout"]'), true);
+  await page.fill('#order-date', yesterday);
+  await page.reload(); await idle(page);
+  await page.evaluate(() => window.__DF.go('cart')); await idle(page);
+  assert.equal(await page.inputValue('#order-date'), yesterday);
+  await page.click('[data-act="checkout"]');
+  await page.waitForSelector('[data-screen="payment"] .method');
+  const order = await page.evaluate(() => window.__DF.S.pendingOrder.order);
+  assert.equal(order.order_date, yesterday);
+  await page.click('[data-act="payQuick"] >> nth=1');
+  await page.click('[data-act="payNow"]');
+  await page.waitForSelector('[data-screen="receipt"] .receipt');
+  assert.equal(await page.evaluate(() => window.__DF.S.orderDate), null);
+  assert.ok((await page.textContent('.receipt')).includes(order.order_number));
+  const dateLabel = await page.textContent('.receipt .kv tr:nth-child(2)');
+  assert.ok(dateLabel.includes(String(Number(yesterday.slice(8)))));
+  assert.ok(dateLabel.includes(yesterday.slice(0, 4)));
+  await page.evaluate(() => window.__DF.go('kasir')); await idle(page);
+  await page.click('[data-act="quickAdd"][aria-label="Tambah Sago"]');
+  await page.click('[data-act="openCart"] >> nth=0');
+  assert.equal(await page.inputValue('#order-date'), today);
   await page.context().close();
 });

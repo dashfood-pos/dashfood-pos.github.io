@@ -812,3 +812,36 @@ test('v1.7 akun Kasir: label "Kasir", tidak bisa membuka dashboard (laba), tetap
   assert.ok(ok(k('orders', { period: 'today' })).orders.some((x) => x.order_id === o.order_id));
   assert.ok(ok(api('dashboard', { period: 'today' })).kpi, 'admin tetap bisa');
 });
+
+test('tanggal order susulan: nomor, riwayat, laporan mengikuti tanggal pilihan; audit & stok tetap tercatat saat input', () => {
+  const { ctx, api, ids } = boot();
+  const today = ctx.todayStr(), yesterday = ctx.addDays(today, -1);
+  const items = [{ product_id: ids.Sago, quantity: 1 }];
+  const before = stockOf(ctx, 'PRODUCT', ids.Sago);
+  const o = ok(api('createOrder', { channel: 'OFFLINE', items, order_date: yesterday, client_ref: 'backdate-1' }));
+  assert.equal(o.order_date, yesterday);
+  assert.match(o.order_number, new RegExp(yesterday.replace(/-/g, '') + '-0001$'));
+  assert.equal(o.created_at, ctx.nowIso());
+  assert.match(o.events[0].detail, new RegExp(yesterday));
+  const duplicate = ok(api('createOrder', { channel: 'OFFLINE', items, order_date: yesterday, client_ref: 'backdate-1' }));
+  assert.equal(duplicate.order_id, o.order_id);
+  const paid = ok(api('recordPayment', { order_id: o.order_id, payment_method: 'QRIS' }));
+  assert.equal(paid.payment.paid_at, ctx.nowIso());
+  assert.equal(stockOf(ctx, 'PRODUCT', ids.Sago), before - 1);
+  assert.equal(ok(api('orders', { period: 'yesterday' })).orders[0].order_id, o.order_id);
+  assert.equal(ok(api('orders', { period: 'today' })).orders.length, 0);
+  assert.equal(ok(api('dashboard', { period: 'yesterday' })).kpi.omzet, o.total);
+  assert.equal(ok(api('dashboard', { period: 'today' })).kpi.omzet, 0);
+  const normal = ok(api('createOrder', { channel: 'OFFLINE', items }));
+  assert.equal(normal.order_date, today);
+});
+
+test('tanggal order tidak valid atau masa depan ditolak sebelum menulis data', () => {
+  const { ctx, api, ids } = boot();
+  const before = rows(ctx, 'ORDERS').length;
+  for (const order_date of ['', null, 123, '2026-02-30', '2026-2-01', ctx.addDays(ctx.todayStr(), 1)]) {
+    assert.equal(errCode(api('createOrder', { channel: 'OFFLINE', items: [{ product_id: ids.Sago, quantity: 1 }], order_date })), 'VALIDATION');
+  }
+  assert.equal(rows(ctx, 'ORDERS').length, before);
+  assert.equal(rows(ctx, 'ORDER_ITEMS').length, 0);
+});

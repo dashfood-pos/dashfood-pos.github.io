@@ -1,3 +1,10 @@
+# v1.7.1 — 13 Desember 2026
+
+- Pilihan tanggal transaksi di keranjang untuk input order hari sebelumnya; nomor order, struk, riwayat, dan laporan mengikuti tanggal pilihan.
+- Validasi tanggal di browser dan server; pilihan tersimpan saat reload dan direset sesudah pembayaran.
+- Versi APK mengikuti package.json secara tepat, dengan nomor build Android tetap meningkat.
+- Verifikasi: 53 tes backend dan 5 tes UI kasir lulus.
+
 # Changelog
 
 ## 1.7.0 — 11 November 2026 (aplikasi Kasir untuk booth + printer Bluetooth)

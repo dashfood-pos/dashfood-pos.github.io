@@ -32,7 +32,7 @@ android {
         minSdk 21
         targetSdk 35
         versionCode((project.findProperty('versionCode') ?: '1').toString().toInteger())
-        versionName((project.findProperty('versionName') ?: '1.5').toString())
+        versionName((project.findProperty('versionName') ?: '1.7.1').toString())
 
         resValue 'string', 'appName', cfg.appName.toString()
         resValue 'string', 'launcherName', cfg.shortName.toString()
