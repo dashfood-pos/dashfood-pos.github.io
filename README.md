@@ -6,6 +6,15 @@ Aplikasi kasir untuk usaha makanan rumahan. Dipakai untuk mencatat penjualan, me
 
 ---
 
+## Pembaruan terbaru — v1.7.3 (13 Desember 2026)
+
+- **Tanggal Order** bisa dipilih di keranjang untuk memasukkan transaksi hari sebelumnya yang belum tercatat. Bawaan hari ini; tanggal masa depan tidak diperbolehkan.
+- Nomor transaksi, struk, riwayat, dan laporan mengikuti tanggal pilihan. Waktu input dan pembayaran tetap tercatat saat proses dilakukan.
+- Tanggal pilihan tersimpan saat halaman dimuat ulang dan kembali ke hari ini setelah transaksi selesai atau keranjang dikosongkan.
+- [Unduh APK v1.7.3](https://github.com/dashfood-pos/dashfood-pos.github.io/releases/download/apk-1.7.3/DashFood-1.7.3.apk). Pasang langsung di atas aplikasi lama tanpa uninstall.
+
+Rincian penerapan dan verifikasi: [catatan pembaruan tanggal order](UPDATE_order-date.md).
+
 ## Cara memakai
 
 Ada tiga cara membuka Dash Food. Ketiganya memakai data yang sama, jadi transaksi di satu HP langsung terlihat di HP lain.
